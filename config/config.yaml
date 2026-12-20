@@ -92,3 +92,5 @@ orchestrator:
   t_reject: 0.9
   high_confidence: 0.99
   default_severity: 0.5
+triage:
+  k_list: [100, 1000, 5000]
