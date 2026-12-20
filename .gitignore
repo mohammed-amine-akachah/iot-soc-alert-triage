@@ -1,0 +1,14 @@
+.venv/
+.idea/
+__pycache__/
+.env
+*.log
+logs/
+reports/
+data/
+results/
+models/
+*.pt
+*.pkl
+*.joblib
+*.mp4

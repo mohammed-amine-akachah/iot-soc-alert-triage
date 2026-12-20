@@ -1,0 +1,35 @@
+seed: 42
+paths:
+  raw_csv: data/raw/ML-EdgeIIoT-dataset.csv
+  processed_dir: data/processed
+  results_dir: results
+  log_file: app.log
+columns:
+  label_binary: Attack_label
+  label_multi: Attack_type
+audit:
+  purity_threshold: 0.99
+  max_unique_for_check: 1000
+split:
+  test_size: 0.2
+original:
+  drop_columns:
+    - frame.time
+    - ip.src_host
+    - ip.dst_host
+    - arp.src.proto_ipv4
+    - arp.dst.proto_ipv4
+    - http.file_data
+    - http.request.full_uri
+    - icmp.transmit_timestamp
+    - http.request.uri.query
+    - tcp.options
+    - tcp.payload
+    - tcp.srcport
+    - tcp.dstport
+    - udp.port
+    - mqtt.msg
+corrected:
+  leak_threshold: 0.95
+  leak_tree_depth: 8
+  leak_holdout: 0.3
