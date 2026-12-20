@@ -71,3 +71,24 @@ rules:
   min_samples_leaf: 50
   rules_file: config/rules.yaml
   high_confidence: 0.99
+severity:
+  Normal: 0.0
+  Ransomware: 1.0
+  Backdoor: 0.9
+  SQL_injection: 0.8
+  MITM: 0.8
+  Password: 0.7
+  Uploading: 0.7
+  DDoS_HTTP: 0.7
+  DDoS_TCP: 0.7
+  XSS: 0.6
+  DDoS_UDP: 0.6
+  DDoS_ICMP: 0.5
+  Vulnerability_scanner: 0.4
+  Port_Scanning: 0.3
+  Fingerprinting: 0.2
+orchestrator:
+  t_escalate: 0.5
+  t_reject: 0.9
+  high_confidence: 0.99
+  default_severity: 0.5
