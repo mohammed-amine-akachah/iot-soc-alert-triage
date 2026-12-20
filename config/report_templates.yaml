@@ -1,0 +1,57 @@
+frames:
+  en:
+    alert: "Alert {rank} ({decision}): {attack_type}. Criticality {crit:.2f} = severity {sev:.1f} x confidence {conf:.2f}. Evidence: {evidence}. {what} Recommended action: {action}"
+    rule: "rule {rid} fired (confidence {conf:.2f})"
+    classifier: "classifier attack probability {p:.2f}"
+    anomaly: "anomaly detector flagged unusual behaviour"
+  fr:
+    alert: "Alerte {rank} ({decision}) : {attack_type}. Criticité {crit:.2f} = gravité {sev:.1f} x confiance {conf:.2f}. Preuves : {evidence}. {what} Action recommandée : {action}"
+    rule: "règle {rid} déclenchée (confiance {conf:.2f})"
+    classifier: "probabilité d'attaque du classifieur {p:.2f}"
+    anomaly: "le détecteur d'anomalies signale un comportement inhabituel"
+generic:
+  en: {what: "Unusual traffic pattern without a known type.", action: "Review manually."}
+  fr: {what: "Trafic inhabituel sans type connu.", action: "Examiner manuellement."}
+types:
+  Backdoor:
+    en: {what: "A hidden remote-access channel may be installed on a device.", action: "Isolate the device and check for unknown services."}
+    fr: {what: "Un accès distant caché est peut-être installé sur un appareil.", action: "Isoler l'appareil et vérifier les services inconnus."}
+  DDoS_HTTP:
+    en: {what: "Flood of web requests aimed at exhausting a server.", action: "Rate-limit the source and protect the web service."}
+    fr: {what: "Afflux de requêtes web visant à saturer un serveur.", action: "Limiter le débit de la source et protéger le service web."}
+  DDoS_ICMP:
+    en: {what: "Flood of ping packets saturating the network.", action: "Filter ICMP at the gateway."}
+    fr: {what: "Afflux de paquets ping qui sature le réseau.", action: "Filtrer l'ICMP sur la passerelle."}
+  DDoS_TCP:
+    en: {what: "TCP connection flood exhausting server capacity.", action: "Enable SYN protection and block the sources."}
+    fr: {what: "Afflux de connexions TCP qui épuise la capacité du serveur.", action: "Activer la protection SYN et bloquer les sources."}
+  DDoS_UDP:
+    en: {what: "Flood of UDP packets saturating a link or service.", action: "Block or rate-limit the UDP sources."}
+    fr: {what: "Afflux de paquets UDP qui sature un lien ou un service.", action: "Bloquer ou limiter les sources UDP."}
+  Fingerprinting:
+    en: {what: "Probing to identify operating systems and services.", action: "Monitor the source; no urgent action."}
+    fr: {what: "Sondage pour identifier systèmes et services.", action: "Surveiller la source ; pas d'action urgente."}
+  MITM:
+    en: {what: "Traffic between two devices may be intercepted or altered.", action: "Check ARP tables and encrypt communications."}
+    fr: {what: "Le trafic entre deux appareils est peut-être intercepté ou modifié.", action: "Vérifier les tables ARP et chiffrer les communications."}
+  Password:
+    en: {what: "Repeated login attempts guessing credentials.", action: "Lock the account and enforce strong credentials."}
+    fr: {what: "Tentatives répétées de connexion pour deviner des identifiants.", action: "Verrouiller le compte et imposer des identifiants robustes."}
+  Port_Scanning:
+    en: {what: "Scan of open ports to map the network.", action: "Block the source and review exposed ports."}
+    fr: {what: "Balayage de ports ouverts pour cartographier le réseau.", action: "Bloquer la source et revoir les ports exposés."}
+  Ransomware:
+    en: {what: "Behaviour consistent with file-encrypting malware.", action: "Isolate the host immediately and restore from backups."}
+    fr: {what: "Comportement compatible avec un logiciel qui chiffre les fichiers.", action: "Isoler l'hôte immédiatement et restaurer depuis les sauvegardes."}
+  SQL_injection:
+    en: {what: "Malicious database queries sent through a web form.", action: "Block the source and validate inputs."}
+    fr: {what: "Requêtes de base de données malveillantes envoyées par un formulaire web.", action: "Bloquer la source et valider les entrées."}
+  Uploading:
+    en: {what: "Malicious file upload to a server.", action: "Quarantine the uploaded file and restrict uploads."}
+    fr: {what: "Téléversement de fichier malveillant vers un serveur.", action: "Mettre le fichier en quarantaine et restreindre les téléversements."}
+  Vulnerability_scanner:
+    en: {what: "Automated search for known vulnerabilities.", action: "Patch exposed services and block the scanner."}
+    fr: {what: "Recherche automatisée de vulnérabilités connues.", action: "Corriger les services exposés et bloquer le scanner."}
+  XSS:
+    en: {what: "Script injected into a web page to attack its visitors.", action: "Sanitize page inputs and block the source."}
+    fr: {what: "Script injecté dans une page web pour attaquer ses visiteurs.", action: "Nettoyer les entrées de la page et bloquer la source."}

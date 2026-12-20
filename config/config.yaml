@@ -94,3 +94,15 @@ orchestrator:
   default_severity: 0.5
 triage:
   k_list: [100, 1000, 5000]
+report:
+  language: en #fr
+  top_n: 5
+  max_length: 600
+  templates_file: config/report_templates.yaml
+llm:
+  provider: gemini
+  model: gemini-3.5-flash-lite
+  timeout_s: 20
+  max_calls_per_minute: 10
+  temperature: 0.2
+  cache_file: results/llm_cache.json
