@@ -86,7 +86,15 @@ def protocol_corrected(df, cfg):
     x, y = split_xy(df, cfg)
     xtr, xte, ytr, yte = train_test_split(
         x, y, test_size=cfg["split"]["test_size"], random_state=seed, stratify=y[lm])
-    ranking = leak_audit(xtr, ytr[lm], cfg)
+    lb = cfg["columns"]["label_binary"]
+    r_multi = leak_audit(xtr, ytr[lm], cfg)
+    r_bin = leak_audit(xtr, ytr[lb].astype(str), cfg)
+    best = {}
+    for r in r_multi + r_bin:
+        best[r["column"]] = max(best.get(r["column"], 0.0), r["balanced_accuracy"])
+    ranking = sorted(
+        ({"column": c, "balanced_accuracy": s} for c, s in best.items()),
+        key=lambda r: r["balanced_accuracy"], reverse=True)
     for r in ranking[:5]:
         log.info("Top single-column score: %s = %.4f", r["column"], r["balanced_accuracy"])
     thr = cfg["corrected"]["leak_threshold"]

@@ -33,3 +33,41 @@ corrected:
   leak_threshold: 0.95
   leak_tree_depth: 8
   leak_holdout: 0.3
+groups6:
+  Normal: Normal
+  DDoS_UDP: DoS_DDoS
+  DDoS_ICMP: DoS_DDoS
+  DDoS_HTTP: DoS_DDoS
+  DDoS_TCP: DoS_DDoS
+  Port_Scanning: Information_gathering
+  Vulnerability_scanner: Information_gathering
+  Fingerprinting: Information_gathering
+  MITM: MITM
+  SQL_injection: Injection
+  XSS: Injection
+  Uploading: Injection
+  Backdoor: Malware
+  Password: Malware
+  Ransomware: Malware
+ml:
+  seeds: [42]
+  val_size: 0.15
+  ece_bins: 15
+  rf:
+    n_estimators: 100
+  xgb:
+    n_estimators: 150
+    max_depth: 6
+    learning_rate: 0.1
+autoencoder:
+  hidden: [64, 32, 16, 32, 64]
+  epochs: 60
+  batch_size: 256
+  val_size: 0.15
+  clip: 5.0
+  beta: 0.01
+rules:
+  max_leaf_nodes: 30
+  min_samples_leaf: 50
+  rules_file: config/rules.yaml
+  high_confidence: 0.99

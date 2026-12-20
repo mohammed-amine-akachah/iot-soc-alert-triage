@@ -1,0 +1,784 @@
+rules:
+- id: R01
+  attack_type: XSS
+  confidence: 0.884
+  support: 664
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: <=
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 1229.5
+  - field: tcp.ack
+    op: <=
+    value: 102.5
+  - field: http.request.method_0
+    op: <=
+    value: 0.5
+- id: R02
+  attack_type: XSS
+  confidence: 0.6434
+  support: 2412
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: <=
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 1229.5
+  - field: tcp.ack
+    op: <=
+    value: 102.5
+  - field: http.request.method_0
+    op: '>'
+    value: 0.5
+  - field: tcp.len
+    op: <=
+    value: 4.0
+  - field: tcp.connection.syn
+    op: <=
+    value: 0.5
+- id: R03
+  attack_type: DDoS_HTTP
+  confidence: 0.7676
+  support: 2935
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: <=
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 1229.5
+  - field: tcp.ack
+    op: <=
+    value: 102.5
+  - field: http.request.method_0
+    op: '>'
+    value: 0.5
+  - field: tcp.len
+    op: <=
+    value: 4.0
+  - field: tcp.connection.syn
+    op: '>'
+    value: 0.5
+- id: R04
+  attack_type: DDoS_HTTP
+  confidence: 0.9986
+  support: 2833
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: <=
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 1229.5
+  - field: tcp.ack
+    op: <=
+    value: 102.5
+  - field: http.request.method_0
+    op: '>'
+    value: 0.5
+  - field: tcp.len
+    op: '>'
+    value: 4.0
+- id: R05
+  attack_type: XSS
+  confidence: 0.8133
+  support: 5955
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: <=
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 1229.5
+  - field: tcp.ack
+    op: '>'
+    value: 102.5
+  - field: tcp.ack
+    op: <=
+    value: 486.5
+- id: R06
+  attack_type: DDoS_HTTP
+  confidence: 0.7415
+  support: 2418
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: <=
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 1229.5
+  - field: tcp.ack
+    op: '>'
+    value: 102.5
+  - field: tcp.ack
+    op: '>'
+    value: 486.5
+- id: R07
+  attack_type: Vulnerability_scanner
+  confidence: 0.995
+  support: 6863
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: <=
+    value: 0.5
+  - field: tcp.ack
+    op: '>'
+    value: 1229.5
+- id: R08
+  attack_type: Uploading
+  confidence: 0.3387
+  support: 8962
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 305.0
+  - field: tcp.ack
+    op: <=
+    value: 186.5
+  - field: tcp.ack
+    op: <=
+    value: 98.0
+  - field: tcp.ack
+    op: <=
+    value: 1.5
+  - field: tcp.connection.rst
+    op: <=
+    value: 0.5
+- id: R09
+  attack_type: Uploading
+  confidence: 0.8826
+  support: 1576
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 305.0
+  - field: tcp.ack
+    op: <=
+    value: 186.5
+  - field: tcp.ack
+    op: <=
+    value: 98.0
+  - field: tcp.ack
+    op: <=
+    value: 1.5
+  - field: tcp.connection.rst
+    op: '>'
+    value: 0.5
+- id: R10
+  attack_type: Password
+  confidence: 0.9872
+  support: 1488
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 305.0
+  - field: tcp.ack
+    op: <=
+    value: 186.5
+  - field: tcp.ack
+    op: <=
+    value: 98.0
+  - field: tcp.ack
+    op: '>'
+    value: 1.5
+- id: R11
+  attack_type: Uploading
+  confidence: 1.0
+  support: 3260
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 305.0
+  - field: tcp.ack
+    op: <=
+    value: 186.5
+  - field: tcp.ack
+    op: '>'
+    value: 98.0
+- id: R12
+  attack_type: Password
+  confidence: 0.9815
+  support: 2539
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 305.0
+  - field: tcp.ack
+    op: '>'
+    value: 186.5
+- id: R13
+  attack_type: SQL_injection
+  confidence: 0.9964
+  support: 5255
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.ack
+    op: '>'
+    value: 305.0
+  - field: tcp.ack
+    op: <=
+    value: 791.5
+- id: R14
+  attack_type: Password
+  confidence: 0.9151
+  support: 1225
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.ack
+    op: '>'
+    value: 305.0
+  - field: tcp.ack
+    op: '>'
+    value: 791.5
+  - field: tcp.seq
+    op: <=
+    value: 310.0
+- id: R15
+  attack_type: Uploading
+  confidence: 1.0
+  support: 355
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: <=
+    value: 0.5
+  - field: http.referer_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.ack
+    op: '>'
+    value: 305.0
+  - field: tcp.ack
+    op: '>'
+    value: 791.5
+  - field: tcp.seq
+    op: '>'
+    value: 310.0
+- id: R16
+  attack_type: Normal
+  confidence: 0.4101
+  support: 2326
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: <=
+    value: 1.5
+  - field: tcp.len
+    op: <=
+    value: 67.0
+  - field: tcp.ack
+    op: <=
+    value: 2717927.0
+  - field: tcp.connection.rst
+    op: <=
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 161.5
+  - field: tcp.flags.ack
+    op: <=
+    value: 0.5
+- id: R17
+  attack_type: Normal
+  confidence: 1.0
+  support: 5121
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: <=
+    value: 1.5
+  - field: tcp.len
+    op: <=
+    value: 67.0
+  - field: tcp.ack
+    op: <=
+    value: 2717927.0
+  - field: tcp.connection.rst
+    op: <=
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 161.5
+  - field: tcp.flags.ack
+    op: '>'
+    value: 0.5
+- id: R18
+  attack_type: Ransomware
+  confidence: 0.9985
+  support: 3369
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: <=
+    value: 1.5
+  - field: tcp.len
+    op: <=
+    value: 67.0
+  - field: tcp.ack
+    op: <=
+    value: 2717927.0
+  - field: tcp.connection.rst
+    op: <=
+    value: 0.5
+  - field: tcp.ack
+    op: '>'
+    value: 161.5
+  - field: tcp.ack_raw
+    op: <=
+    value: 2488770432.0
+- id: R19
+  attack_type: Backdoor
+  confidence: 1.0
+  support: 3597
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: <=
+    value: 1.5
+  - field: tcp.len
+    op: <=
+    value: 67.0
+  - field: tcp.ack
+    op: <=
+    value: 2717927.0
+  - field: tcp.connection.rst
+    op: <=
+    value: 0.5
+  - field: tcp.ack
+    op: '>'
+    value: 161.5
+  - field: tcp.ack_raw
+    op: '>'
+    value: 2488770432.0
+- id: R20
+  attack_type: Port_Scanning
+  confidence: 0.8067
+  support: 4474
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: <=
+    value: 1.5
+  - field: tcp.len
+    op: <=
+    value: 67.0
+  - field: tcp.ack
+    op: <=
+    value: 2717927.0
+  - field: tcp.connection.rst
+    op: '>'
+    value: 0.5
+  - field: tcp.ack
+    op: <=
+    value: 61.0
+- id: R21
+  attack_type: DDoS_TCP
+  confidence: 1.0
+  support: 3396
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: <=
+    value: 1.5
+  - field: tcp.len
+    op: <=
+    value: 67.0
+  - field: tcp.ack
+    op: <=
+    value: 2717927.0
+  - field: tcp.connection.rst
+    op: '>'
+    value: 0.5
+  - field: tcp.ack
+    op: '>'
+    value: 61.0
+- id: R22
+  attack_type: Port_Scanning
+  confidence: 1.0
+  support: 3521
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: <=
+    value: 1.5
+  - field: tcp.len
+    op: <=
+    value: 67.0
+  - field: tcp.ack
+    op: '>'
+    value: 2717927.0
+- id: R23
+  attack_type: DDoS_TCP
+  confidence: 0.9992
+  support: 4806
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: <=
+    value: 1.5
+  - field: tcp.len
+    op: '>'
+    value: 67.0
+- id: R24
+  attack_type: Normal
+  confidence: 1.0
+  support: 1878
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: '>'
+    value: 1.5
+  - field: tcp.ack
+    op: <=
+    value: 1.5
+  - field: tcp.len
+    op: <=
+    value: 12.0
+- id: R25
+  attack_type: Backdoor
+  confidence: 0.8757
+  support: 3354
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: '>'
+    value: 1.5
+  - field: tcp.ack
+    op: <=
+    value: 1.5
+  - field: tcp.len
+    op: '>'
+    value: 12.0
+  - field: tcp.len
+    op: <=
+    value: 460.0
+- id: R26
+  attack_type: Ransomware
+  confidence: 0.9924
+  support: 3045
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: '>'
+    value: 1.5
+  - field: tcp.ack
+    op: <=
+    value: 1.5
+  - field: tcp.len
+    op: '>'
+    value: 12.0
+  - field: tcp.len
+    op: '>'
+    value: 460.0
+  - field: tcp.len
+    op: <=
+    value: 468.0
+- id: R27
+  attack_type: Backdoor
+  confidence: 0.9847
+  support: 719
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: '>'
+    value: 1.5
+  - field: tcp.ack
+    op: <=
+    value: 1.5
+  - field: tcp.len
+    op: '>'
+    value: 12.0
+  - field: tcp.len
+    op: '>'
+    value: 460.0
+  - field: tcp.len
+    op: '>'
+    value: 468.0
+- id: R28
+  attack_type: Normal
+  confidence: 0.9961
+  support: 11361
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: <=
+    value: 259.0
+  - field: http.request.version_0.0
+    op: '>'
+    value: 0.5
+  - field: tcp.seq
+    op: '>'
+    value: 1.5
+  - field: tcp.ack
+    op: '>'
+    value: 1.5
+- id: R29
+  attack_type: DDoS_ICMP
+  confidence: 0.9998
+  support: 10442
+  conditions:
+  - field: udp.stream
+    op: <=
+    value: 143.5
+  - field: icmp.seq_le
+    op: '>'
+    value: 259.0
+- id: R30
+  attack_type: DDoS_UDP
+  confidence: 0.9991
+  support: 11607
+  conditions:
+  - field: udp.stream
+    op: '>'
+    value: 143.5
