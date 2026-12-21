@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>IoT SOC alert triage</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1c2330;--card:#fff;--line:#dfe3ea;--mut:#5b6678;--acc:#1f6feb;--hi:#d1242f;--mid:#9a6700;--lo:#1a7f37}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141b;--fg:#e6eaf0;--card:#18202b;--line:#2a3442;--mut:#93a0b4;--acc:#58a6ff;--hi:#ff7b72;--mid:#e3b341;--lo:#56d364}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--fg)}
+header{padding:16px 24px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{margin:0;font-size:20px}
+h2{font-size:16px;margin:20px 0 8px}
+.sub,.note,.mut{color:var(--mut);font-size:13px}
+.note{margin-top:8px}
+nav{display:flex;gap:4px;padding:12px 24px 0;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--mut);padding:8px 16px;border-radius:8px 8px 0 0;cursor:pointer;font-size:14px}
+nav button.on{color:var(--fg);font-weight:600;border-color:var(--acc)}
+main{padding:0 24px 32px}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:0 8px 8px 8px;padding:18px}
+section.on{display:block}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-width:150px}
+.card b{display:block;font-size:24px}
+.card span{color:var(--mut);font-size:12px}
+.hi b{color:var(--hi)}.lo b{color:var(--lo)}.mid b{color:var(--mid)}
+.summary{border-left:4px solid var(--acc);padding:6px 14px;margin:8px 0;line-height:1.55}
+.badge{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:10px;padding:2px 8px;color:var(--mut)}
+.brow{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:13px}
+.blabel{width:190px;flex:none}
+.btrack{flex:1;background:var(--bg);border-radius:4px;height:10px}
+.bfill{height:10px;border-radius:4px;background:var(--acc)}
+.bfill.hi{background:var(--hi)}.bfill.lo{background:var(--lo)}.bfill.mid{background:var(--mid)}
+.bval{width:110px;text-align:right;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.inc{border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.5}
+.inc h3{margin:0 0 4px;font-size:15px}
+.inc .act{margin:6px 0;font-weight:600}
+.pill{float:right;font-size:12px;color:var(--hi)}
+button.link{background:none;border:none;color:var(--acc);cursor:pointer;padding:0;font-size:13px}
+.ex{margin-top:6px;border-top:1px solid var(--line);padding-top:6px;color:var(--mut)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut)}
+pre{white-space:pre-wrap;font-family:inherit;line-height:1.55;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>IoT SOC alert triage</h1>
+<div class="sub">Simulated shift on held-out Edge-IIoTset test flows. Corrected protocol, real detector outputs, single seed. Read-only view of the results files.</div>
+</header>
+<nav id="nav"></nav>
+<main>
+<section id="t-overview" class="on"></section>
+<section id="t-incidents"></section>
+<section id="t-ranked"></section>
+<section id="t-review"></section>
+<section id="t-quality"></section>
+<section id="t-report"></section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+function el(t, txt, c) { const e = document.createElement(t); if (txt !== undefined && txt !== null) e.textContent = txt; if (c) e.className = c; return e; }
+const fmt = v => (typeof v === 'number') ? (Number.isInteger(v) ? v.toLocaleString('en-US') : v.toFixed(3)) : String(v);
+
+function cards(list) {
+  const w = el('div', undefined, 'cards');
+  list.forEach(([label, value, cls]) => {
+    const c = el('div', undefined, 'card ' + (cls || ''));
+    c.appendChild(el('b', fmt(value)));
+    c.appendChild(el('span', label));
+    w.appendChild(c);
+  });
+  return w;
+}
+function bars(rows) {
+  const w = el('div');
+  rows.forEach(r => {
+    const line = el('div', undefined, 'brow');
+    line.appendChild(el('span', r.label, 'blabel'));
+    const track = el('div', undefined, 'btrack');
+    const b = el('div', undefined, 'bfill ' + (r.cls || ''));
+    b.style.width = (r.max ? 100 * r.value / r.max : 0) + '%';
+    track.appendChild(b);
+    line.appendChild(track);
+    line.appendChild(el('span', r.text, 'bval'));
+    w.appendChild(line);
+  });
+  return w;
+}
+function table(cols, rows) {
+  const t = el('table'), h = el('tr');
+  cols.forEach(c => h.appendChild(el('th', c.label)));
+  t.appendChild(h);
+  rows.forEach(r => {
+    const tr = el('tr');
+    cols.forEach(c => {
+      const td = el('td');
+      if (c.bar) { const b = el('div', undefined, 'bfill'); b.style.width = Math.max(0, r[c.key]) * 120 + 'px'; td.appendChild(b); }
+      else td.textContent = fmt(r[c.key]);
+      tr.appendChild(td);
+    });
+    t.appendChild(tr);
+  });
+  const w = el('div', undefined, 'wrap');
+  w.appendChild(t);
+  return w;
+}
+const plain = keys => keys.map(k => ({ key: k, label: k }));
+
+// Overview
+const S = D.summary, ov = $('t-overview');
+ov.appendChild(cards([
+  ['Flows analysed', S.total], ['Escalated', S.escalate, 'hi'], ['Rejected as normal', S.reject, 'lo'],
+  ['Human review', S.indeterminate, 'mid'], ['Real attacks escalated', S.attacks_escalated_pct + ' %'],
+  ['Real attacks rejected', S.attacks_rejected]]));
+ov.appendChild(el('h2', 'Executive summary'));
+ov.appendChild(el('div', D.narrative.text, 'summary'));
+ov.appendChild(el('span', 'Summary source: ' + D.narrative.source, 'badge'));
+ov.appendChild(el('h2', 'Decisions'));
+ov.appendChild(bars([
+  { label: 'Escalated', value: S.escalate, max: S.total, text: fmt(S.escalate), cls: 'hi' },
+  { label: 'Rejected as normal', value: S.reject, max: S.total, text: fmt(S.reject), cls: 'lo' },
+  { label: 'Human review', value: S.indeterminate, max: S.total, text: fmt(S.indeterminate), cls: 'mid' }]));
+ov.appendChild(el('h2', 'Incident groups by number of alerts'));
+const maxc = Math.max(1, ...D.incidents.map(i => i.count));
+ov.appendChild(bars(D.incidents.map(i => ({ label: i.attack_type, value: i.count, max: maxc, text: fmt(i.count) }))));
+ov.appendChild(el('div', 'The test split is ' + S.attack_share_pct + ' % attacks: this evaluates triage quality, not alert-volume reduction.', 'note'));
+
+// Incidents
+const inc = $('t-incidents');
+inc.appendChild(el('h2', 'Priority incidents (sorted by mean criticality)'));
+const grid = el('div', undefined, 'grid');
+D.incidents.forEach((i, k) => {
+  const c = el('div', undefined, 'inc');
+  c.appendChild(el('span', 'severity ' + i.severity.toFixed(1), 'pill'));
+  c.appendChild(el('h3', (k + 1) + '. ' + i.attack_type));
+  c.appendChild(el('div', fmt(i.count) + ' alerts, criticality mean ' + i.mean_criticality.toFixed(2) + ' (max ' + i.max_criticality.toFixed(2) + '), confidence ' + i.mean_confidence.toFixed(2)));
+  c.appendChild(el('div', i.what, 'mut'));
+  c.appendChild(el('div', 'Action: ' + i.action, 'act'));
+  c.appendChild(el('div', 'Evidence: ' + (i.top_rule ? 'rule ' + i.top_rule + ' on ' + i.rule_share_pct + ' % of alerts; ' : 'no rule fired; ') + 'anomaly detector agrees on ' + i.anomaly_share_pct + ' %', 'mut'));
+  c.appendChild(el('div', 'Evaluation: ' + i.true_share_pct + ' % truly ' + i.attack_type, 'mut'));
+  const btn = el('button', 'Show examples', 'link');
+  const ex = el('div', undefined, 'ex');
+  ex.style.display = 'none';
+  i.examples.forEach(e => ex.appendChild(el('p', 'Row ' + e.row + ' (true type ' + e.true_type + '): ' + e.explanation)));
+  btn.onclick = () => { const open = ex.style.display === 'none'; ex.style.display = open ? 'block' : 'none'; btn.textContent = open ? 'Hide examples' : 'Show examples'; };
+  c.appendChild(btn);
+  c.appendChild(ex);
+  grid.appendChild(c);
+});
+inc.appendChild(grid);
+
+// Ranked alerts
+const rk = $('t-ranked');
+rk.appendChild(el('h2', 'Alerts ranked from most to least dangerous'));
+rk.appendChild(el('p', 'Criticality = severity of the attack type x calibrated confidence. Rank 1 is the most dangerous alert. Filter by type to see the ranking inside one family (the 20 most critical alerts of each type are listed).', 'mut'));
+const sel = el('select');
+['all'].concat(D.incidents.map(i => i.attack_type)).forEach(v => { const o = el('option', v); o.value = v; sel.appendChild(o); });
+const holder = el('div');
+const detail = el('div', 'Click an alert to read its explanation.', 'summary');
+function drawRanked() {
+  const rows = D.alerts.filter(a => sel.value === 'all' || a.attack_type === sel.value);
+  const t = table([{ key: 'rank', label: 'Rank' }, { key: 'row', label: 'Row' }, { key: 'attack_type', label: 'Attack type' },
+    { key: 'criticality', label: 'Criticality' }, { key: 'confidence', label: 'Confidence' }, { key: 'true_type', label: 'True type' }], rows);
+  t.querySelectorAll('tr').forEach((tr, k) => {
+    if (k > 0) { tr.style.cursor = 'pointer'; tr.onclick = () => { detail.textContent = rows[k - 1].explanation; }; }
+  });
+  holder.replaceChildren(t);
+}
+sel.onchange = drawRanked;
+rk.appendChild(sel);
+rk.appendChild(detail);
+rk.appendChild(holder);
+drawRanked();
+
+// Review queue
+const rv = $('t-review');
+rv.appendChild(el('h2', 'Human review queue: ' + fmt(D.review.count) + ' alerts'));
+rv.appendChild(el('p', 'These alerts have no safe decision: the detectors disagree or are not sure enough to reject. An analyst decides. The 50 most attack-like are listed.', 'mut'));
+const bt = Object.entries(D.review.by_true);
+const maxr = Math.max(1, ...bt.map(e => e[1]));
+rv.appendChild(el('h2', 'Composition (evaluation labels, not available in real life)'));
+rv.appendChild(bars(bt.map(([k, v]) => ({ label: k, value: v, max: maxr, text: fmt(v), cls: k === 'Normal' ? 'lo' : 'hi' }))));
+rv.appendChild(el('h2', 'Sample'));
+rv.appendChild(table(plain(['row', 'p_attack', 'rule', 'anomaly', 'true_type']), D.review.sample));
+
+// Quality
+const ql = $('t-quality'), Q = D.quality;
+['real', 'perfect'].forEach(input => {
+  ql.appendChild(el('h2', input === 'real' ? 'Ranking quality: real detector outputs' : 'Ranking quality: perfect input (true labels)'));
+  const rows = Q.triage.filter(r => r.input === input).sort((a, b) => b.spearman - a.spearman);
+  ql.appendChild(table([{ key: 'method', label: 'Method' }, { key: 'spearman', label: 'Spearman' }, { key: 'spearman', label: '', bar: true }, { key: 'ndcg@1000', label: 'NDCG@1000' }, { key: 'ndcg@5000', label: 'NDCG@5000' }], rows));
+});
+ql.appendChild(el('div', 'Perfect input scores 1.0 by construction: the reference is the same severity table.', 'note'));
+ql.appendChild(el('h2', 'Random forest and calibrated XGBoost'));
+ql.appendChild(table(plain(['protocol', 'task', 'model', 'accuracy', 'macro_f1', 'ece', 'brier']), Q.ml));
+ql.appendChild(el('h2', 'Autoencoder (trained on normal traffic only)'));
+ql.appendChild(table(plain(['protocol', 'auc_roc', 'auc_pr', 'recall_at_tau', 'fpr_at_tau', 'recall_at_fpr_1pct', 'recall_at_fpr_5pct']), Q.ae));
+if (Q.rules && Object.keys(Q.rules).length) {
+  ql.appendChild(el('h2', 'Rule detector (rules induced from the training split)'));
+  ql.appendChild(table(plain(Object.keys(Q.rules)), [Q.rules]));
+}
+ql.appendChild(el('h2', 'Orchestrator under detector failures'));
+ql.appendChild(table(plain(['scenario', 'n_escalate', 'n_reject', 'n_indeterminate', 'attacks_escalated', 'attacks_rejected', 'normal_escalated', 'normal_rejected']), Q.scenarios));
+ql.appendChild(el('div', 'down = detectors out of service. With two detectors down, every alert becomes indeterminate.', 'note'));
+
+// Report
+const rp = $('t-report');
+rp.appendChild(el('h2', 'Shift report (results/shift_report.md)'));
+rp.appendChild(el('pre', D.report_md));
+
+// Tabs
+const TABS = [['overview', 'Overview'], ['incidents', 'Incidents'], ['ranked', 'Ranked alerts'], ['review', 'Review queue'], ['quality', 'Quality'], ['report', 'Report']];
+TABS.forEach(([id, label], i) => {
+  const b = el('button', label, i === 0 ? 'on' : '');
+  b.onclick = () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('section').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    $('t-' + id).classList.add('on');
+  };
+  $('nav').appendChild(b);
+});
+</script>
+</body>
+</html>

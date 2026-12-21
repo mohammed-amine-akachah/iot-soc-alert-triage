@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from iot_soc import autoencoder, data, ml, orchestrator, report, rules, triage  # noqa: E402
+from iot_soc import autoencoder, dashboard, data, ml, orchestrator, rules, shift, triage  # noqa: E402
 from iot_soc.data import load_config, setup_logging  # noqa: E402
 
 
@@ -30,7 +30,8 @@ def main():
         rules.main()
     orchestrator.main()
     triage.main()
-    report.main()
+    shift.main()
+    dashboard.main()
 
 
 if __name__ == "__main__":

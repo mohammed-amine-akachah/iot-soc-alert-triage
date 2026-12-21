@@ -95,7 +95,7 @@ orchestrator:
 triage:
   k_list: [100, 1000, 5000]
 report:
-  language: en #fr
+  language: fr #en
   top_n: 5
   max_length: 600
   templates_file: config/report_templates.yaml
@@ -106,3 +106,6 @@ llm:
   max_calls_per_minute: 10
   temperature: 0.2
   cache_file: results/llm_cache.json
+dashboard:
+  per_group: 8
+  top_n: 200
