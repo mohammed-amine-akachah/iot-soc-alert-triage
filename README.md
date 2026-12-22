@@ -48,7 +48,6 @@ Everything is in `config/config.yaml` (seed, split, severity table, thresholds, 
 - Published scores are not reproduced here.
 
 ## Roadmap
-Detector microservices (FastAPI, Docker), experiment tracking and CI, memory-augmented autoencoder, local LLM fallback, Streamlit dashboard with an LLM chat, Contract Net coordination under failures and malicious agents, 20 seeds with confidence intervals.
-
+Service-based deployment, experiment tracking and CI, and a richer analyst dashboard.
 ## License
 MIT. The dataset has its own terms: cite the Edge-IIoTset paper (IEEE Access, 2022).
